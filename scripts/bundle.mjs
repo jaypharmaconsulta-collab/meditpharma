@@ -206,6 +206,7 @@ ${css}
     <button class="tab" id="tab-stock" data-panel="panel-stock" type="button">Stock</button>
     <button class="tab" id="tab-catalog" data-panel="panel-catalog" type="button">Catalog</button>
     <button class="tab" id="tab-merchants" data-panel="panel-merchants" type="button">Merchants</button>
+    <button class="tab" id="tab-midcalc" data-panel="panel-midcalc" type="button">MID Calc</button>
     <button class="tab tab-gear" id="btn-settings" type="button" title="Sync settings" aria-label="Sync settings">&#9881;</button>
   </nav>
 
@@ -496,6 +497,49 @@ ${css}
       </table>
     </div>
   </section>
+
+  <section class="panel" id="panel-midcalc">
+    <h2>CBP MID Code Calculator</h2>
+    <p style="color:var(--muted,#888);margin-bottom:1rem">
+      Generates the US Customs &amp; Border Protection Manufacturer Identification code from the
+      manufacturer&apos;s address. Formula: <code>Country(2) + Mfr name(3) + Street number(4) + City(3)</code>.
+    </p>
+    <div style="display:grid;gap:.75rem;max-width:480px">
+      <label style="display:flex;flex-direction:column;gap:.25rem">
+        <span>Country code <small>(2-letter ISO, e.g. GB, DE, FR)</small></span>
+        <input id="mid-country" type="text" maxlength="2" placeholder="GB" style="text-transform:uppercase;width:80px">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:.25rem">
+        <span>Manufacturer name</span>
+        <input id="mid-manufacturer" type="text" placeholder="Ipsen Biopharm Ltd">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:.25rem">
+        <span>Street address <small>(leading number extracted automatically)</small></span>
+        <input id="mid-street" type="text" placeholder="Ash Road North">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:.25rem">
+        <span>City</span>
+        <input id="mid-city" type="text" placeholder="Wrexham">
+      </label>
+    </div>
+    <div style="margin-top:1.5rem;padding:1rem;background:var(--card-bg,#1e1e2e);border-radius:8px;max-width:480px">
+      <div style="font-size:.8rem;color:var(--muted,#888);margin-bottom:.4rem">Generated MID code</div>
+      <div id="mid-result" style="font-size:2rem;font-weight:700;letter-spacing:.1em;font-family:monospace">&mdash;</div>
+      <div id="mid-breakdown" style="font-size:.75rem;color:var(--muted,#888);margin-top:.4rem"></div>
+      <button id="mid-copy-btn" disabled style="margin-top:.75rem">Copy</button>
+    </div>
+    <div style="margin-top:1.5rem;max-width:600px;font-size:.8rem;color:var(--muted,#888)">
+      <strong>CBP MID rules:</strong>
+      <ul style="margin:.5rem 0 0 1.2rem;line-height:1.8">
+        <li>Skip leading articles: THE, A, AN, AND in company name</li>
+        <li>Take first 3 alpha characters of the meaningful company name</li>
+        <li>Take up to 4 leading digits from the street number (omit if none)</li>
+        <li>Skip SAINT / ST / SAN prefix in city; take first 3 alpha chars</li>
+        <li>All uppercase, no spaces or punctuation</li>
+      </ul>
+    </div>
+  </section>
+
 </main>
 <footer>
   Meditpharma &middot; runs entirely in your browser. Saved tracking rows go only to the database you configure. &middot; build ${BUILD_STAMP}

@@ -51,9 +51,6 @@ export function calculateMID({ country, manufacturer, street, city }) {
 }
 
 export function renderMidCalculator(document) {
-  const section = document.getElementById('mid-calculator-section');
-  if (!section) return;
-
   const inputs = {
     country: document.getElementById('mid-country'),
     manufacturer: document.getElementById('mid-manufacturer'),
