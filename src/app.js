@@ -32,6 +32,7 @@ import {
 import { createStore, TRACKING_FIELDS } from './trackingStore.js';
 import { DEFAULT_MERCHANTS, SOURCE_TO_MERCHANT, detectMerchant, learnExample } from './data/merchants.js';
 import { currentStock, suggestItemId, movementDedupKey, movementsToRows, toNum } from './data/stock.js';
+import { renderMidCalculator } from './midCalculator.js';
 
 export function createApp({ document, window, pdfjsLib, XLSX }) {
   const dropZone = document.getElementById('drop-zone');
@@ -811,6 +812,7 @@ export function createApp({ document, window, pdfjsLib, XLSX }) {
     ['tab-stock', 'panel-stock'],
     ['tab-catalog', 'panel-catalog'],
     ['tab-merchants', 'panel-merchants'],
+    ['tab-midcalc', 'panel-midcalc'],
   ];
   let tabEls = [];
 
@@ -827,6 +829,7 @@ export function createApp({ document, window, pdfjsLib, XLSX }) {
     else if (panelId === 'panel-master') loadMaster();
     else if (panelId === 'panel-stock') loadStock();
     else if (panelId === 'panel-catalog') loadCatalog();
+    else if (panelId === 'panel-midcalc') renderMidCalculator(document);
   }
 
   function initTabs() {

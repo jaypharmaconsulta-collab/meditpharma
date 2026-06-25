@@ -25,6 +25,7 @@ const MODULE_ORDER = [
   'parsers/pdms.js',
   'parsers/secil.js',
   'parsers/index.js',
+  'midCalculator.js',
   'app.js',
 ];
 
@@ -47,6 +48,7 @@ const NAMESPACES = {
   'parsers/pdms.js': 'ParserPdms',
   'parsers/secil.js': 'ParserSecil',
   'parsers/index.js': 'ParserIndex',
+  'midCalculator.js': 'ModMidCalc',
   'app.js': 'AppModule',
 };
 
@@ -79,6 +81,7 @@ const IMPORT_TO_NS = {
   './k2.js': 'ParserK2',
   './pdms.js': 'ParserPdms',
   './secil.js': 'ParserSecil',
+  './midCalculator.js': 'ModMidCalc',
 };
 
 function transform(source) {
